@@ -42,7 +42,7 @@ Web開発のポートフォリオを作成するためのサンプルコード�
     ```
 4. 本リポジトリをcloneする
     ```bash
-    git clone https://github.com/otokawa-tatsumi/portfolio_sample_java.git
+    git clone https://github.com/tatsu-mi/portfolio_sample_java.git
     ```
 5. vscodeでワークスペースを開く
     - ファイル -> ファイルでワークスペースを開く -> .vscode/portfolio_sample_java.code-workspaceを選択
