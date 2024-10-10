@@ -66,7 +66,7 @@ Web開発のポートフォリオを作成するためのサンプルコード�
 
         ![alt text](doc/login.png)
 4. DBの参照方法
-    - http://localhost:8080/db-manager/ にアクセスし、以下の情報でログインする(pgadmin 4)
+    - http://localhost:8081 にアクセスし、以下の情報でログインする(pgadmin 4)
         - ユーザー：admin@pgadmin.org
         - パスワード：admin
 
