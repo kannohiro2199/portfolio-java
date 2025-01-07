@@ -50,6 +50,6 @@ networks:
 
 volumes:
   volume_postgres:
-    name: portfolio-sample-vpg-dev
+    name: portfolio-sample-java-vpg-dev
   volume_pgadmin:
-    name: portfolio-sample-vpga-dev
+    name: portfolio-sample-java-vpga-dev
