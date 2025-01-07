@@ -1,6 +1,6 @@
 -- ユーザーを管理するためのテーブルを作成
 CREATE TABLE users (
-    id SERIAL PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     username VARCHAR(50) UNIQUE NOT NULL,
     password VARCHAR(128) NOT NULL
 );
