@@ -1,0 +1,27 @@
+{
+  "name": "PortfolioSampleJava",
+  "dockerComposeFile": [
+    "../compose.yaml",
+    "../compose-dev.yaml"
+  ],
+  "service": "app",
+  "workspaceFolder": "/app",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "autoOpenWorkspace.enableAutoOpenAlwaysFirst": true,
+        "java.jdt.ls.java.home": "/opt/java/openjdk",
+        "java.configuration.updateBuildConfiguration": "automatic"
+      },
+      "extensions": [
+        "zoma.vscode-auto-open-workspace",
+        "vscjava.vscode-java-pack",
+        "pivotal.vscode-spring-boot",
+        "ms-azuretools.vscode-docker",
+        "ms-vscode.makefile-tools"
+      ]
+    }
+  },
+  "postCreateCommand": "cd ./sample && gradle clean build"
+}

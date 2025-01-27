@@ -2,10 +2,10 @@
 FROM gradle:8.9.0-jdk17 AS build
 
 # 作業ディレクトリを設定
-WORKDIR /work
+WORKDIR /app
 
 # ソースファイルをコピー
-COPY . /work
+COPY . /app
 
 # ビルド
 RUN gradle clean build --no-daemon
@@ -17,7 +17,7 @@ FROM tomcat:10.1.26-jdk17
 WORKDIR /usr/local/tomcat
 
 # warファイルをコピー
-COPY --from=build /work/build/libs/sample-0.0.1-SNAPSHOT.war /usr/local/tomcat/webapps/sample.war
+COPY --from=build /app/build/libs/sample-0.0.1-SNAPSHOT.war /usr/local/tomcat/webapps/sample.war
 
 # ポート指定
 EXPOSE 8080
