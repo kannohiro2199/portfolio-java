@@ -1,17 +1,17 @@
 # 第一ステージ: Gradleを使用してWARファイルをビルド
-FROM gradle:8.9.0-jdk17 AS build
+FROM gradle:8.12.1-jdk21 AS build
 
 # 作業ディレクトリを設定
 WORKDIR /app
 
 # ソースファイルをコピー
-COPY . /app
+COPY ./sample /app
 
 # ビルド
 RUN gradle clean build --no-daemon
 
 # 第二ステージ: Tomcatを使用してWARファイルをデプロイ
-FROM tomcat:10.1.26-jdk17
+FROM tomcat:11.0.2-jdk21
 
 # 作業ディレクトリを設定
 WORKDIR /usr/local/tomcat

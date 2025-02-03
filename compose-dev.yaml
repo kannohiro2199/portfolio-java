@@ -2,8 +2,8 @@ services:
   # 開発用
   app:
     build:
-      context: ./sample
-      dockerfile: Dockerfile-dev
+      context: .
+      dockerfile: ./docker/app/Dockerfile-dev
     stdin_open: true
     tty: true
     command: bash

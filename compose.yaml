@@ -8,8 +8,8 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     volumes:
-      - volume_postgres:/var/lib/postgresql/data
-      - ./db/init-scripts:/docker-entrypoint-initdb.d
+      - volume-postgres:/var/lib/postgresql/data
+      - ./docker/db/init-scripts:/docker-entrypoint-initdb.d
     networks:
       - db
 
@@ -24,9 +24,9 @@ services:
     depends_on:
       - db
     volumes:
-      - volume_pgadmin:/var/lib/pgadmin
-      - ./db/servers.json:/pgadmin4/servers.json
-      - ./db/pgpass:/pgadmin4/pgpass
+      - volume-pgadmin:/var/lib/pgadmin
+      - ./docker/db/servers.json:/pgadmin4/servers.json
+      - ./docker/db/pgpass:/pgadmin4/pgpass
     # servers.jsonのPassFile設定用
     # https://github.com/pgadmin-org/pgadmin4/issues/6257
     entrypoint: >
@@ -43,8 +43,8 @@ services:
   # Webアプリケーション
   app:
     build:
-      context: ./sample
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: ./docker/app/Dockerfile
     container_name: portfolio-sample-java-app
     depends_on:
       - db
@@ -55,7 +55,7 @@ services:
   # リバースプロキシ用
   nginx:
     build:
-      context: ./nginx
+      context: ./docker/nginx
       dockerfile: Dockerfile
     container_name: portfolio-sample-java-nginx
     ports:
@@ -75,7 +75,7 @@ networks:
     driver: bridge
 
 volumes:
-  volume_postgres:
+  volume-postgres:
     name: portfolio-sample-java-vpg
-  volume_pgadmin:
+  volume-pgadmin:
     name: portfolio-sample-java-vpga

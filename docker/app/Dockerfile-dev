@@ -1,4 +1,4 @@
-FROM gradle:8.9.0-jdk17
+FROM gradle:8.12.1-jdk21
 
 # 必要なパッケージをインストール
 RUN apt-get update && \
