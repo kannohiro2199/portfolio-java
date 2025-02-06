@@ -8,3 +8,6 @@ RUN apt-get update && \
 
 # 作業ディレクトリを設定
 WORKDIR /app
+
+# コンテナの起動を保持
+CMD ["tail", "-f", "/dev/null"]
