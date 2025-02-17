@@ -3,7 +3,7 @@ services:
   db:
     image: postgres:16.2
     container_name: portfolio-sample-java-db
-    environment:
+    environment: # 開発用のため直書きしているが、実際にはenv_fileで設定すること
       POSTGRES_DB: postgres
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -17,7 +17,7 @@ services:
   db-manager:
     image: dpage/pgadmin4:8.4
     container_name: portfolio-sample-java-db-manager
-    environment:
+    environment: # 開発用のため直書きしているが、実際にはenv_fileで設定すること
       PGADMIN_DEFAULT_EMAIL: admin@pgadmin.org
       PGADMIN_DEFAULT_PASSWORD: admin
       PGADMIN_LISTEN_PORT: 8081
