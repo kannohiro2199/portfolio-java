@@ -5,4 +5,7 @@ services:
       context: .
       dockerfile: ./docker/app/Dockerfile-dev
     volumes:
-      - .:/app
+      - type: bind
+        source: .
+        target: /app
+  
