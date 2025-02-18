@@ -10,4 +10,4 @@ RUN apt-get update && \
 WORKDIR /app
 
 # コンテナの起動を保持
-CMD ["tail", "-f", "/dev/null"]
+CMD ["tail", "-F", "/dev/null"]
