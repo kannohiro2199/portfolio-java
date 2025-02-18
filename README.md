@@ -3,10 +3,9 @@ Web開発のポートフォリオを作成するためのサンプルコード�
 
 ## 説明
 - ポートフォリオ開発を素早く開始できることを目的としています。
+- Visual Studio Code上での開発を想定しています。
 - Devcontainerでの開発を想定しているため、Dockerのインストールが必須です。
 - フレームワークはSpring Bootを使用しています。
-- Dockerfileを用意しているため、本番環境へのデプロイが容易です。
-- Visual Studio Code上での開発を想定しています。
 - Ubuntu 22.04.4 LTSで動作を確認しています。
 
 ## 事前準備
@@ -47,7 +46,7 @@ Web開発のポートフォリオを作成するためのサンプルコード�
     ![alt text](doc/reopen_in_container.png)
 
     ※ワークスペースで開いていない場合、`ファイル ＞ ファイルでワークスペースを開く` より  
-    　`/app/.vscode/portfolio_sample_java.code-workspace`を選択して開き直す  
+    　`/app/portfolio_sample_java.code-workspace`を選択して開き直す  
     　以下のように、VSCodeのタイトル部分に(ワークスペース)と記載があれば、問題ない
 
     ![alt text](doc/workspace.png)
