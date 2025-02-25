@@ -24,7 +24,7 @@ public class UserController {
     @GetMapping("/users")
     public String listUsers(Model model) {
         logger.debug("users");
-        model.addAttribute("users", userService.findAllUsers());
+        model.addAttribute("users", userService.getAll());
         return "users";
     }
 
@@ -40,7 +40,7 @@ public class UserController {
         Users user = new Users();
         user.setUsername(username);
         user.setPassword(password);
-        userService.saveUser(user);
+        userService.createUser(user);
         return "redirect:/users";
     }
 }

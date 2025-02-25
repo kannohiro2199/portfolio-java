@@ -1,10 +1,44 @@
 package com.example.sample.repository;
 
 import com.example.sample.model.Users;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.stereotype.Repository;
+
 import java.util.List;
 
-public interface UserRepository {
-    Users findByUsername(String username);
-    void save(Users user);
-    List<Users> findAll();
+@Repository
+public class UserRepository {
+
+    private final JdbcTemplate jdbcTemplate;
+
+    public UserRepository(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    public List<Users> findAll() {
+        String sql = "SELECT * FROM users";
+        return jdbcTemplate.query(sql, userRowMapper());
+    }
+
+    public Users findByUsername(String username) {
+        String sql = "SELECT * FROM users WHERE username = ?";
+        return jdbcTemplate.queryForObject(sql, userRowMapper(), username);
+    }
+
+    public void save(Users user) {
+        // ToDo:Update対応
+        String sql = "INSERT INTO users (username, password) VALUES (?, ?)";
+        jdbcTemplate.update(sql, user.getUsername(), user.getPassword());
+    }
+
+    private RowMapper<Users> userRowMapper() {
+        return (rs, rowNum) -> {
+            Users user = new Users();
+            user.setId(rs.getInt("id"));
+            user.setUsername(rs.getString("username"));
+            user.setPassword(rs.getString("password"));
+            return user;
+        };
+    }
 }
