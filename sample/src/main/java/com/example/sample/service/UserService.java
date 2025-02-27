@@ -15,13 +15,13 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    public Iterable<Users> getAll() {
+        return userRepository.findAll();
+    }
+
     public void createUser(Users user) {
         String encodedPassword = passwordEncoder.encode(user.getPassword());
         user.setPassword(encodedPassword);
         userRepository.save(user);
-    }
-
-    public Iterable<Users> getAll() {
-        return userRepository.findAll();
     }
 }
