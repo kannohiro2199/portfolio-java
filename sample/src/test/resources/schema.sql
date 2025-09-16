@@ -3,5 +3,7 @@ DROP TABLE IF EXISTS users;
 CREATE TABLE users (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     username VARCHAR(50) UNIQUE NOT NULL,
-    password VARCHAR(128) NOT NULL
+    password VARCHAR(128) NOT NULL,
+    email VARCHAR(255) -- 追加: emailカラムを追加
 );
+

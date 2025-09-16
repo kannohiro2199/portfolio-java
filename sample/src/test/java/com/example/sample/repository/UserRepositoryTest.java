@@ -34,17 +34,19 @@ class UserRepositoryTest {
         assertNotNull(users);
         assertEquals("TestUser1", users.getUsername());
         assertEquals("password1", users.getPassword());
+        assertEquals("test1@example.com", users.getEmail());
     }
 
     @Test
     void testSave() {
         // usersテーブルにデータを追加できる
-        Users newUser = new Users(null, "NewUser", "newpassword");
+        Users newUser = new Users(null, "NewUser", "newpassword", "newtest@example.com");
         userRepository.save(newUser);
 
         Users savedUser = userRepository.findByUsername("NewUser");
         assertNotNull(savedUser);
         assertEquals("NewUser", savedUser.getUsername());
         assertEquals("newpassword", savedUser.getPassword());
+        assertEquals("newtest@example.com", savedUser.getEmail());
     }
 }

@@ -28,8 +28,8 @@ public class UserRepository {
 
     public void save(Users user) {
         // ToDo:Update対応
-        String sql = "INSERT INTO users (username, password) VALUES (?, ?)";
-        jdbcTemplate.update(sql, user.getUsername(), user.getPassword());
+        String sql = "INSERT INTO users (username, password, email) VALUES (?, ?, ?)";
+        jdbcTemplate.update(sql, user.getUsername(), user.getPassword(), user.getEmail());
     }
 
     private RowMapper<Users> userRowMapper() {
@@ -38,6 +38,7 @@ public class UserRepository {
             user.setId(rs.getInt("id"));
             user.setUsername(rs.getString("username"));
             user.setPassword(rs.getString("password"));
+            user.setEmail(rs.getString("email"));
             return user;
         };
     }

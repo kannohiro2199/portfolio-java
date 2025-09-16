@@ -35,11 +35,12 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public String registerUser(@RequestParam String username, @RequestParam String password) {
+    public String registerUser(@RequestParam String username, @RequestParam String password, @RequestParam String email, Model model) {
         logger.debug("registerUser");
         Users user = new Users();
         user.setUsername(username);
         user.setPassword(password);
+        user.setEmail(email);
         userService.createUser(user);
         return "redirect:/users";
     }

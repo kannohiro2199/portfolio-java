@@ -32,8 +32,8 @@ class UserControllerTest {
     void testListUsers() throws Exception {
         // /usersにGETリクエストするとユーザー一覧が表示できる
         List<Users> users = List.of(
-                new Users(1, "TestUser1", "password1"), 
-                new Users(2, "TestUser2", "password2"));
+                new Users(1, "TestUser1", "password1", "user1@example.com"), 
+                new Users(2, "TestUser2", "password2", "user2@example.com"));
         when(userService.getAll()).thenReturn(users);
         mockMvc.perform(MockMvcRequestBuilders.get("/users"))
                 .andExpect(status().isOk())
@@ -56,7 +56,8 @@ class UserControllerTest {
         // ユーザー一覧画面にリダイレクトされる
         mockMvc.perform(MockMvcRequestBuilders.post("/register")
                         .param("username", "Alice")
-                        .param("password", "password123"))
+                        .param("password", "password123")
+                        .param("email", "email@example.com"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/users"));
 
