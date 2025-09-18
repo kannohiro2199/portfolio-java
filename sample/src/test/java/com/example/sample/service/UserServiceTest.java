@@ -2,6 +2,8 @@ package com.example.sample.service;
 
 import com.example.sample.model.Users;
 import com.example.sample.repository.UserRepository;
+
+import org.h2.engine.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;

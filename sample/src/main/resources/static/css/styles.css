@@ -121,6 +121,15 @@ button:hover {
     border: none;
     color: white;
 }
+.update-button {
+    width: 48%;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    border: none;
+    color: rgb(255, 235, 57);
+}
 
 .cancel-button {
     background-color: #dc3545;
