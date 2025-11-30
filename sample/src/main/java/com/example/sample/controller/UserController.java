@@ -24,7 +24,7 @@ public class UserController {
     @GetMapping("/users")
     public String listUsers(Model model) {
         logger.debug("users");
-        model.addAttribute("users", userService.getAll());
+        model.addAttribute("users", userService.getAllOrderByIdAsc());
         return "users";
     }
 
@@ -35,12 +35,26 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public String registerUser(@RequestParam String username, @RequestParam String password) {
+    public String registerUser(@RequestParam String username, @RequestParam String password, @RequestParam String email, Model model) {
         logger.debug("registerUser");
         Users user = new Users();
         user.setUsername(username);
         user.setPassword(password);
+        user.setEmail(email);
         userService.createUser(user);
+        return "redirect:/users";
+    }
+
+    @GetMapping("/changeuserinfo") 
+    public String changeUser() {
+        logger.debug("changeUserInfo");
+        return "changeuserinfo";
+    }
+
+    @PostMapping("/changeuserinfo")
+    public String changeUserInfo(@RequestParam String username, @RequestParam String password, @RequestParam String email, Model model) {
+        logger.debug("changeUserInfo");
+        userService.updateUser(username, password, email);
         return "redirect:/users";
     }
 }

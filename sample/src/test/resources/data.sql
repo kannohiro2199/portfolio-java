@@ -1,2 +1,2 @@
-INSERT INTO users (username, password) VALUES ('TestUser1', 'password1');
-INSERT INTO users (username, password) VALUES ('TestUser2', 'password2');
+INSERT INTO users (username, password, email) VALUES ('TestUser1', 'password1', 'test1@example.com');
+INSERT INTO users (username, password, email) VALUES ('TestUser2', 'password2', 'test2@example.com');

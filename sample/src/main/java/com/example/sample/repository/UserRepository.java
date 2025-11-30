@@ -28,8 +28,9 @@ public class UserRepository {
 
     public void save(Users user) {
         // ToDo:Update対応
-        String sql = "INSERT INTO users (username, password) VALUES (?, ?)";
-        jdbcTemplate.update(sql, user.getUsername(), user.getPassword());
+        String sql = "INSERT INTO users (username, password, email) VALUES (?, ?, ?)";
+        // SQL実行
+        jdbcTemplate.update(sql, user.getUsername(), user.getPassword(), user.getEmail());
     }
 
     private RowMapper<Users> userRowMapper() {
@@ -38,7 +39,21 @@ public class UserRepository {
             user.setId(rs.getInt("id"));
             user.setUsername(rs.getString("username"));
             user.setPassword(rs.getString("password"));
+            user.setEmail(rs.getString("email"));
             return user;
         };
     }
+
+    //---------------------------追加領域---------------------------
+    // 更新メソッド
+    public void update(Users user) {
+        String sql = "UPDATE users SET password = ?, email = ? WHERE username = ?";
+        jdbcTemplate.update(sql, user.getPassword(), user.getEmail(), user.getUsername());
+    }
+    // IDでの昇順並べかえメソッド
+    public List<Users> findAllOrderByIdAsc() {
+        String sql = "SELECT * FROM users ORDER BY id ASC";
+        return jdbcTemplate.query(sql, userRowMapper());
+    }
+
 }

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>ChangeUserInfo</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="aligned-top">
+    <!-- ヘッダーのインクルード -->
+    <header th:replace="fragments/header :: header"></header>
+    <div class="register-container">
+        <h1>ChangeUserInfomation</h1>
+        <form th:action="@{/changeuserinfo}" method="post">
+            <div>
+                <span class="info-message">*必須</span>                
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" value size="40" aria-required="true" aria-invalid="false">
+            </div>
+            <div>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password">
+            </div>
+            <div>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" th:value="${email}">
+            </div>
+            <div class="button-group">
+                <button type="button" class="cancel-button" th:onclick="|window.location.href='@{/users}'|">Cancel</button>
+                <button type="submit" class="update-button">Update</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

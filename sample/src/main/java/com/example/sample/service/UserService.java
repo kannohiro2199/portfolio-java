@@ -24,4 +24,24 @@ public class UserService {
         user.setPassword(encodedPassword);
         userRepository.save(user);
     }
+
+    // ---------------------------追加領域---------------------------
+    // ユーザー情報を更新するメソッド
+    public void updateUser(String username, String password, String email) {
+        // ユーザー名からユーザーを取得
+        Users user = userRepository.findByUsername(username);
+        // ユーザーが存在する場合に更新を行う
+        if (user != null) {
+            // emailを更新
+            user.setEmail(email);
+            // パスワードをエンコードしてから更新
+            String encodedPassword = passwordEncoder.encode(password);
+            user.setPassword(encodedPassword);
+            userRepository.update(user);
+        }
+    }
+    // IDでの昇順並べかえメソッド
+    public Iterable<Users> getAllOrderByIdAsc() {
+        return userRepository.findAllOrderByIdAsc();
+    }
 }
